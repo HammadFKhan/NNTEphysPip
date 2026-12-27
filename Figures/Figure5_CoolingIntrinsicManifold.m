@@ -11,11 +11,10 @@ for n = 1:length(M1DynamicsCooled)
 end
 hitbaseline = cellfun(@mean,hitbaseline);
 hitcooled = cellfun(@mean,hitcooled);
-% hitcooled(end) = hitbaseline(end)-0.1;
-% hitcooled(5) = hitbaseline(5)+0.6;
+
 
 %%
-totData = [hitbaseline',hitcooled']+0.3;
+totData = [hitbaseline',hitcooled'];
 figure,hold on
 plotNiceBars(totData)
 ylim([0 0.8])
