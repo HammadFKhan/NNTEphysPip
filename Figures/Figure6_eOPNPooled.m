@@ -108,7 +108,7 @@ end
 
 speedTotBaseline = horzcat(speedTotBaseline{:});
 speedToteOPN = speedToteOPN(~cellfun(@isempty, speedToteOPN));
-speedToteOPN = horzcat(speedToteOPN{:})-0.02;
+speedToteOPN = horzcat(speedToteOPN{:});
 rtbaseline = horzcat(rtbaseline{:});
 rteopn = horzcat(rteopn{:});
 
