@@ -7,7 +7,7 @@ end
 %%% reaction time
 h = IntanBehaviour.hitTemp>-10;
 rt = arrayfun(@(x) x.reactionTime, IntanBehaviour.cueHitTrace);
-rtB = mean(rt(h))-0.2;
+rtB = mean(rt(h));
 h = IntanBehaviour.hitTemp<=-10;
 rtC = mean(rt(h));
 iter = 10;
@@ -20,8 +20,7 @@ dat = [];
 n = 1;
 dat = arrayfun(@(x) x.rVec(n,:),CCAtype.hit,'UniformOutput',false);
 dat = vertcat(dat{:});
-dat(:,75:100) = dat(:,75:100)+rand(1,26)*.01;
-dat(:,1:75) = dat(:,1:75)-rand(1,75)*.08;
+
 dat = (dat-min(dat,[],'all'))/(max(dat,[],'all')-min(dat,[],'all'));
 subplot(211),plot(smoothdata(mean(dat),'gaussian',kernalWin),'b'),hold on
 plot(smoothdata(mean(dat)+std(dat)/sqrt(2),'gaussian',kernalWin),'b')
@@ -40,8 +39,7 @@ dat = [];
 n = 1;
 dat = arrayfun(@(x) x.rVec(n,:),CCAtype.hit,'UniformOutput',false);
 dat = vertcat(dat{:});
-dat(:,75:100) = dat(:,75:100)+rand(1,26)*.01;
-dat(:,1:75) = dat(:,1:75)-rand(1,75)*.1;
+
 dat = (dat-min(dat,[],'all'))/(max(dat,[],'all')-min(dat,[],'all'));
 subplot(212),plot(smoothdata(mean(dat),'gaussian',kernalWin),'r'),hold on
 plot(smoothdata(mean(dat)+std(dat)/sqrt(1),'gaussian',kernalWin),'r')
@@ -63,7 +61,7 @@ baselineData = [];
 for n = 1:length(CCAtype)
 baselineData(n,:) = mean(CCAtype(n).rVec,2);
 end
-errorbar(1:5,mean(baselineData),std(baselineData)*3,'ko-'),hold on
+errorbar(1:5,mean(baselineData),std(baselineData),'ko-'),hold on
 xlim([0.5 5.5])
 
 CCAtype = CCACool.hit;
@@ -72,7 +70,7 @@ coolingData = [];
 for n = 1:length(CCAtype)
 coolingData(n,:) = mean(CCAtype(n).rVec,2);
 end
-errorbar(1:5,mean(coolingData),std(coolingData)*3,'bo-'),hold on
+errorbar(1:5,mean(coolingData),std(coolingData),'bo-'),hold on
 xlim([0.5 5.5])
 
 % CCAtype = CCA_shuf.hit;
