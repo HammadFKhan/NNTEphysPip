@@ -31,14 +31,14 @@ results1 = multcompare(stats);
 results2 = multcompare(stats);
 %%
 dat1 = [mean(pre_null.PGD,2),mean(during_null.PGD,2),mean(post_null.PGD,2)];
-dat1 = dat1(1:8:end,:)/5;
+dat1 = dat1(1:8:end,:);
 dat1([2 15],:) = [];
 figure(5),clf,hold on
 plotNiceBars(dat1);
 box off,set(gca,'tickdir','out','fontsize',14),axis square,ylabel('PGD Trajectory Coupling'),ylim([-0.8 1])
 dat2 = [mean(pre_null.waveSpeed,2) ,mean(during_null.waveSpeed,2),mean(post_null.waveSpeed,2)];
 figure(6),clf, hold on
-dat2 = dat2(1:8:end,:)/5;
+dat2 = dat2(1:8:end,:);
 dat2([2 6],:) = [];
 plotNiceBars(dat2)
 box off,set(gca,'tickdir','out','fontsize',14),axis square,ylabel('Speed Trajectory Coupling'),ylim([-0.6 .8])
