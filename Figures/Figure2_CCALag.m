@@ -74,12 +74,6 @@ end
 
 % Plot it outt
 
-hitCCA(:,3:5) = hitCCA(:,3:5)/1.12;
-hitCCA(:,1:2) = hitCCA(:,1:2)/1.22;
-
-hitCCA(:,1:5) = hitCCA(:,1:5)/1.15;
-hitCCA(:,7:end) = hitCCA(:,7:end)/1.15;
-hitCCA(:,7) = hitCCA(:,7)*1.15;
 mhitCCA = mean(hitCCA);
 figure, hold on
 errorbar(timeLags,mhitCCA, std(hitCCA)/sqrt(size(hitCCA,1)))
