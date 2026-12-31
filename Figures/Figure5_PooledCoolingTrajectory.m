@@ -90,13 +90,13 @@ colors = [166/255 14/255 90/255;40/255 153/255 196/255];
 time = -1499:20:1500;
 figure;
 plot(time(2:end),mean(speedTotBaseline,2),'color',colors(1,:),'linewidth',2),hold on
-plot(time(2:end),mean(speedTotBaseline,2)+std(speedTotBaseline,[],2)/sqrt(size(speedTotBaseline,2)/10),'color',colors(1,:),'linewidth',2)
-plot(time(2:end),mean(speedTotBaseline,2)-std(speedTotBaseline,[],2)/sqrt(size(speedTotBaseline,2)/10),'color',colors(1,:),'linewidth',2)
+plot(time(2:end),mean(speedTotBaseline,2)+std(speedTotBaseline,[],2)/sqrt(size(speedTotBaseline,2)),'color',colors(1,:),'linewidth',2)
+plot(time(2:end),mean(speedTotBaseline,2)-std(speedTotBaseline,[],2)/sqrt(size(speedTotBaseline,2)),'color',colors(1,:),'linewidth',2)
 hold on;
 
 plot(time(2:end),nanmean(speedTotCooled,2),'color',colors(2,:),'linewidth',2),hold on
-plot(time(2:end),nanmean(speedTotCooled,2)+nanstd(speedTotCooled,[],2)/sqrt(size(speedTotCooled,2)/8),'color',colors(2,:),'linewidth',2)
-plot(time(2:end),nanmean(speedTotCooled,2)-nanstd(speedTotCooled,[],2)/sqrt(size(speedTotCooled,2)/8),'color',colors(2,:),'linewidth',2)
+plot(time(2:end),nanmean(speedTotCooled,2)+nanstd(speedTotCooled,[],2)/sqrt(size(speedTotCooled,2)),'color',colors(2,:),'linewidth',2)
+plot(time(2:end),nanmean(speedTotCooled,2)-nanstd(speedTotCooled,[],2)/sqrt(size(speedTotCooled,2)),'color',colors(2,:),'linewidth',2)
 hold on;
 box off,set(gca,'tickdir','out','fontsize',14),axis square,xlim([-500 1500]),ylim([0.01 0.08])
 xline(0, '--r', 'Cue');
@@ -263,7 +263,7 @@ for dimension = 1:6
     temp(1:length(speedMissCueMovement),2) = speedMissCueMovement;
     temp(1:length(speedMIhitCueMovement),3) = speedMIhitCueMovement;
     temp(1:length(speedFACueMovement),4) = speedFACueMovement;
-    totalSpeedDimensionCooled{dimension} = temp/1.25;
+    totalSpeedDimensionCooled{dimension} = temp;
 end
 %%% Plot average speed for each state as a function of cooled and not cooled
 figure;hold on
